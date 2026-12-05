@@ -1,0 +1,797 @@
+{
+  "seeds": [
+    {
+      "seed": 701,
+      "open_rms": 20.379893958421526,
+      "scores": {
+        "Direct neural": {
+          "rms": 4.128809775257229,
+          "estimate_rmse": 5.360674352302648,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 97.462
+        },
+        "Neural + physics": {
+          "rms": 4.206038579687925,
+          "estimate_rmse": 5.077256484075621,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 268.08000000000004
+        },
+        "Physics grid": {
+          "rms": 4.206038579687925,
+          "estimate_rmse": 5.077256484075621,
+          "candidates": 4802,
+          "cycles": 14,
+          "median_us": 74.5775
+        },
+        "Previous + physics": {
+          "rms": 4.621203820428309,
+          "estimate_rmse": 5.273624886221805,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 96.7715
+        },
+        "Raw + physics": {
+          "rms": 4.206038579687925,
+          "estimate_rmse": 5.077256484075621,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 70.2365
+        },
+        "Random + physics": {
+          "rms": 4.206038579687925,
+          "estimate_rmse": 5.077256484075621,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 143.231
+        },
+        "Direct raw": {
+          "rms": 4.41575647971852,
+          "estimate_rmse": 4.824055509326299,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 13.9655
+        },
+        "Direct random": {
+          "rms": 4.786726260557678,
+          "estimate_rmse": 5.343537501485959,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 95.81450000000001
+        }
+      }
+    },
+    {
+      "seed": 702,
+      "open_rms": 15.471255389265501,
+      "scores": {
+        "Direct neural": {
+          "rms": 6.0511036829329825,
+          "estimate_rmse": 6.326981618500005,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 95.003
+        },
+        "Neural + physics": {
+          "rms": 6.050288280203065,
+          "estimate_rmse": 6.783313448095029,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 229.4565
+        },
+        "Physics grid": {
+          "rms": 6.050288280203065,
+          "estimate_rmse": 6.783313448095029,
+          "candidates": 4802,
+          "cycles": 14,
+          "median_us": 74.61349999999999
+        },
+        "Previous + physics": {
+          "rms": 6.165123743479932,
+          "estimate_rmse": 6.8918346954124035,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 61.718
+        },
+        "Raw + physics": {
+          "rms": 6.050288280203065,
+          "estimate_rmse": 6.783313448095029,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 56.58
+        },
+        "Random + physics": {
+          "rms": 6.050288280203065,
+          "estimate_rmse": 6.783313448095029,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 132.7505
+        },
+        "Direct raw": {
+          "rms": 6.5074781047580075,
+          "estimate_rmse": 6.718685651738386,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 13.7555
+        },
+        "Direct random": {
+          "rms": 6.316057150472947,
+          "estimate_rmse": 6.501690701386806,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 96.095
+        }
+      }
+    },
+    {
+      "seed": 703,
+      "open_rms": 14.587989094907858,
+      "scores": {
+        "Direct neural": {
+          "rms": 6.263839326061771,
+          "estimate_rmse": 7.133235389165207,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 93.7915
+        },
+        "Neural + physics": {
+          "rms": 6.099943355498973,
+          "estimate_rmse": 7.252215541115569,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 208.9905
+        },
+        "Physics grid": {
+          "rms": 6.099943355498973,
+          "estimate_rmse": 7.252215541115569,
+          "candidates": 4802,
+          "cycles": 14,
+          "median_us": 76.62049999999999
+        },
+        "Previous + physics": {
+          "rms": 6.109923582802279,
+          "estimate_rmse": 7.330543636749048,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 58.0175
+        },
+        "Raw + physics": {
+          "rms": 6.099943355498973,
+          "estimate_rmse": 7.252215541115569,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 61.8635
+        },
+        "Random + physics": {
+          "rms": 6.099943355498973,
+          "estimate_rmse": 7.252215541115569,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 140.938
+        },
+        "Direct raw": {
+          "rms": 7.238069630694324,
+          "estimate_rmse": 8.14499159959789,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 13.525500000000001
+        },
+        "Direct random": {
+          "rms": 5.846006066228623,
+          "estimate_rmse": 6.8138824291980145,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 92.4245
+        }
+      }
+    },
+    {
+      "seed": 704,
+      "open_rms": 16.0117029821907,
+      "scores": {
+        "Direct neural": {
+          "rms": 4.995438936818099,
+          "estimate_rmse": 5.566914114899623,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 100.517
+        },
+        "Neural + physics": {
+          "rms": 5.049527414135735,
+          "estimate_rmse": 5.757037475286265,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 257.59950000000003
+        },
+        "Physics grid": {
+          "rms": 5.049527414135735,
+          "estimate_rmse": 5.757037475286265,
+          "candidates": 4802,
+          "cycles": 14,
+          "median_us": 74.748
+        },
+        "Previous + physics": {
+          "rms": 5.38948469926598,
+          "estimate_rmse": 6.430103437906406,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 101.668
+        },
+        "Raw + physics": {
+          "rms": 5.049527414135735,
+          "estimate_rmse": 5.757037475286265,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 69.014
+        },
+        "Random + physics": {
+          "rms": 5.049527414135735,
+          "estimate_rmse": 5.757037475286265,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 148.289
+        },
+        "Direct raw": {
+          "rms": 5.50886923183689,
+          "estimate_rmse": 5.753715071432646,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 13.660499999999999
+        },
+        "Direct random": {
+          "rms": 4.858019910140657,
+          "estimate_rmse": 5.330416375020309,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 106.1
+        }
+      }
+    },
+    {
+      "seed": 705,
+      "open_rms": 18.1561953095538,
+      "scores": {
+        "Direct neural": {
+          "rms": 5.250607672475749,
+          "estimate_rmse": 5.72176578184483,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 97.703
+        },
+        "Neural + physics": {
+          "rms": 6.02450082842836,
+          "estimate_rmse": 6.76793326090199,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 245.2905
+        },
+        "Physics grid": {
+          "rms": 6.02450082842836,
+          "estimate_rmse": 6.76793326090199,
+          "candidates": 4802,
+          "cycles": 14,
+          "median_us": 73.386
+        },
+        "Previous + physics": {
+          "rms": 6.02450082842836,
+          "estimate_rmse": 6.76793326090199,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 58.178
+        },
+        "Raw + physics": {
+          "rms": 6.02450082842836,
+          "estimate_rmse": 6.76793326090199,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 55.95
+        },
+        "Random + physics": {
+          "rms": 6.02450082842836,
+          "estimate_rmse": 6.76793326090199,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 132.1345
+        },
+        "Direct raw": {
+          "rms": 5.098743686395927,
+          "estimate_rmse": 5.502942350385081,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 13.3605
+        },
+        "Direct random": {
+          "rms": 5.118933337061864,
+          "estimate_rmse": 5.521367856466219,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 96.9515
+        }
+      }
+    },
+    {
+      "seed": 706,
+      "open_rms": 19.04618826948173,
+      "scores": {
+        "Direct neural": {
+          "rms": 4.224623590587805,
+          "estimate_rmse": 4.725978402982943,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 90.091
+        },
+        "Neural + physics": {
+          "rms": 4.631936199002258,
+          "estimate_rmse": 5.211932619951159,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 214.9345
+        },
+        "Physics grid": {
+          "rms": 4.631936199002258,
+          "estimate_rmse": 5.211932619951159,
+          "candidates": 4802,
+          "cycles": 14,
+          "median_us": 73.606
+        },
+        "Previous + physics": {
+          "rms": 4.521137410817614,
+          "estimate_rmse": 4.989437377896321,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 75.589
+        },
+        "Raw + physics": {
+          "rms": 4.631936199002258,
+          "estimate_rmse": 5.211932619951159,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 67.0065
+        },
+        "Random + physics": {
+          "rms": 4.631936199002258,
+          "estimate_rmse": 5.211932619951159,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 136.817
+        },
+        "Direct raw": {
+          "rms": 5.898972330974742,
+          "estimate_rmse": 6.215485910264306,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 13.004999999999999
+        },
+        "Direct random": {
+          "rms": 5.795246412859576,
+          "estimate_rmse": 6.174031954403648,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 88.46350000000001
+        }
+      }
+    },
+    {
+      "seed": 707,
+      "open_rms": 13.941718599055557,
+      "scores": {
+        "Direct neural": {
+          "rms": 6.186111465984505,
+          "estimate_rmse": 6.61914477656597,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 88.1235
+        },
+        "Neural + physics": {
+          "rms": 6.153075772978121,
+          "estimate_rmse": 6.8322911040653915,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 223.10199999999998
+        },
+        "Physics grid": {
+          "rms": 6.153075772978121,
+          "estimate_rmse": 6.8322911040653915,
+          "candidates": 4802,
+          "cycles": 14,
+          "median_us": 71.979
+        },
+        "Previous + physics": {
+          "rms": 6.153075772978121,
+          "estimate_rmse": 6.8322911040653915,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 57.7575
+        },
+        "Raw + physics": {
+          "rms": 6.153075772978121,
+          "estimate_rmse": 6.8322911040653915,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 58.4785
+        },
+        "Random + physics": {
+          "rms": 6.153075772978121,
+          "estimate_rmse": 6.8322911040653915,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 133.562
+        },
+        "Direct raw": {
+          "rms": 6.437787875666864,
+          "estimate_rmse": 6.818612460488523,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 12.8195
+        },
+        "Direct random": {
+          "rms": 5.5387659039355315,
+          "estimate_rmse": 5.6336489228649596,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 91.5435
+        }
+      }
+    },
+    {
+      "seed": 708,
+      "open_rms": 19.368155598010084,
+      "scores": {
+        "Direct neural": {
+          "rms": 5.2718453435279,
+          "estimate_rmse": 6.258448366587945,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 93.6215
+        },
+        "Neural + physics": {
+          "rms": 5.522394495517461,
+          "estimate_rmse": 6.908596497283875,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 218.62099999999998
+        },
+        "Physics grid": {
+          "rms": 5.522394495517461,
+          "estimate_rmse": 6.908596497283875,
+          "candidates": 4802,
+          "cycles": 14,
+          "median_us": 72.209
+        },
+        "Previous + physics": {
+          "rms": 5.760642791073043,
+          "estimate_rmse": 7.100392740515339,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 94.2675
+        },
+        "Raw + physics": {
+          "rms": 5.522394495517461,
+          "estimate_rmse": 6.908596497283875,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 68.6735
+        },
+        "Random + physics": {
+          "rms": 5.522394495517461,
+          "estimate_rmse": 6.908596497283875,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 141.4485
+        },
+        "Direct raw": {
+          "rms": 5.882052791267598,
+          "estimate_rmse": 7.143958543483345,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 13.816
+        },
+        "Direct random": {
+          "rms": 5.3819773034262495,
+          "estimate_rmse": 6.407607530310359,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 92.5455
+        }
+      }
+    },
+    {
+      "seed": 709,
+      "open_rms": 15.51994711905461,
+      "scores": {
+        "Direct neural": {
+          "rms": 6.0638100230759955,
+          "estimate_rmse": 6.337316615014619,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 91.82900000000001
+        },
+        "Neural + physics": {
+          "rms": 5.956970898790948,
+          "estimate_rmse": 6.5413353857850165,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 223.8385
+        },
+        "Physics grid": {
+          "rms": 5.956970898790948,
+          "estimate_rmse": 6.5413353857850165,
+          "candidates": 4802,
+          "cycles": 14,
+          "median_us": 73.0355
+        },
+        "Previous + physics": {
+          "rms": 6.184903370892879,
+          "estimate_rmse": 6.905511073234317,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 92.309
+        },
+        "Raw + physics": {
+          "rms": 5.956970898790948,
+          "estimate_rmse": 6.5413353857850165,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 66.11000000000001
+        },
+        "Random + physics": {
+          "rms": 5.956970898790948,
+          "estimate_rmse": 6.5413353857850165,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 138.52949999999998
+        },
+        "Direct raw": {
+          "rms": 6.066636840859061,
+          "estimate_rmse": 6.637071909572875,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 12.9245
+        },
+        "Direct random": {
+          "rms": 5.898741346631528,
+          "estimate_rmse": 6.397563521543399,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 92.45949999999999
+        }
+      }
+    },
+    {
+      "seed": 710,
+      "open_rms": 17.61607419782168,
+      "scores": {
+        "Direct neural": {
+          "rms": 5.443872421840583,
+          "estimate_rmse": 5.79011021242566,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 91.4835
+        },
+        "Neural + physics": {
+          "rms": 6.2304250247197634,
+          "estimate_rmse": 6.77057307380398,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 215.065
+        },
+        "Physics grid": {
+          "rms": 6.2304250247197634,
+          "estimate_rmse": 6.77057307380398,
+          "candidates": 4802,
+          "cycles": 14,
+          "median_us": 72.83
+        },
+        "Previous + physics": {
+          "rms": 5.755019195682484,
+          "estimate_rmse": 6.277888629926423,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 94.55799999999999
+        },
+        "Raw + physics": {
+          "rms": 6.2304250247197634,
+          "estimate_rmse": 6.77057307380398,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 68.6435
+        },
+        "Random + physics": {
+          "rms": 6.2304250247197634,
+          "estimate_rmse": 6.77057307380398,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 145.2145
+        },
+        "Direct raw": {
+          "rms": 4.729445420833761,
+          "estimate_rmse": 4.9401284303475395,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 13.07
+        },
+        "Direct random": {
+          "rms": 5.466554418428644,
+          "estimate_rmse": 5.4108204754638045,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 90.6875
+        }
+      }
+    },
+    {
+      "seed": 711,
+      "open_rms": 24.717705481486668,
+      "scores": {
+        "Direct neural": {
+          "rms": 5.001029935696651,
+          "estimate_rmse": 5.66377301849035,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 94.3475
+        },
+        "Neural + physics": {
+          "rms": 6.076200586090996,
+          "estimate_rmse": 6.584744386748734,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 209.872
+        },
+        "Physics grid": {
+          "rms": 6.076200586090996,
+          "estimate_rmse": 6.584744386748734,
+          "candidates": 4802,
+          "cycles": 14,
+          "median_us": 72.19399999999999
+        },
+        "Previous + physics": {
+          "rms": 6.08241030676598,
+          "estimate_rmse": 6.573296002538756,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 67.382
+        },
+        "Raw + physics": {
+          "rms": 6.076200586090996,
+          "estimate_rmse": 6.584744386748734,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 58.7335
+        },
+        "Random + physics": {
+          "rms": 6.076200586090996,
+          "estimate_rmse": 6.584744386748734,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 134.11700000000002
+        },
+        "Direct raw": {
+          "rms": 6.05569320189686,
+          "estimate_rmse": 6.643648515311627,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 13.36
+        },
+        "Direct random": {
+          "rms": 5.583109653521299,
+          "estimate_rmse": 5.997778880409626,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 95.64949999999999
+        }
+      }
+    },
+    {
+      "seed": 712,
+      "open_rms": 17.012543226997398,
+      "scores": {
+        "Direct neural": {
+          "rms": 5.70356209711497,
+          "estimate_rmse": 6.187849116262868,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 88.063
+        },
+        "Neural + physics": {
+          "rms": 5.915907411879475,
+          "estimate_rmse": 6.9283697175974215,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 212.81650000000002
+        },
+        "Physics grid": {
+          "rms": 5.915907411879475,
+          "estimate_rmse": 6.9283697175974215,
+          "candidates": 4802,
+          "cycles": 14,
+          "median_us": 72.735
+        },
+        "Previous + physics": {
+          "rms": 5.975861006467304,
+          "estimate_rmse": 7.0166821425657036,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 58.444
+        },
+        "Raw + physics": {
+          "rms": 5.915907411879475,
+          "estimate_rmse": 6.9283697175974215,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 56.320499999999996
+        },
+        "Random + physics": {
+          "rms": 5.915907411879475,
+          "estimate_rmse": 6.9283697175974215,
+          "candidates": 378,
+          "cycles": 14,
+          "median_us": 148.429
+        },
+        "Direct raw": {
+          "rms": 4.984467432980758,
+          "estimate_rmse": 5.919796925194574,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 13.24
+        },
+        "Direct random": {
+          "rms": 5.846262770993806,
+          "estimate_rmse": 6.664973228570573,
+          "candidates": 0,
+          "cycles": 14,
+          "median_us": 89.5755
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "Direct neural": {
+      "rms": 5.425834290524277,
+      "estimate_rmse": 6.005210199567747,
+      "candidates": 0
+    },
+    "Neural + physics": {
+      "rms": 5.695994812258603,
+      "estimate_rmse": 6.486517741941964,
+      "candidates": 27
+    },
+    "Physics grid": {
+      "rms": 5.695994812258603,
+      "estimate_rmse": 6.486517741941964,
+      "candidates": 343
+    },
+    "Previous + physics": {
+      "rms": 5.7561744612899,
+      "estimate_rmse": 6.568401678828635,
+      "candidates": 27
+    },
+    "Raw + physics": {
+      "rms": 5.695994812258603,
+      "estimate_rmse": 6.486517741941964,
+      "candidates": 27
+    },
+    "Random + physics": {
+      "rms": 5.695994812258603,
+      "estimate_rmse": 6.486517741941964,
+      "candidates": 27
+    },
+    "Direct raw": {
+      "rms": 5.788712152185415,
+      "estimate_rmse": 6.3373251886876325,
+      "candidates": 0
+    },
+    "Direct random": {
+      "rms": 5.553090025670016,
+      "estimate_rmse": 6.039235136388266,
+      "candidates": 0
+    }
+  },
+  "open_rms": 17.882421498546172,
+  "head_test": {
+    "trained": 6.866495944742629,
+    "raw": 6.983698960860436,
+    "random": 6.889352106293729
+  },
+  "test_systems": 96
+}

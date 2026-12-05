@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Q-LEARN — Hamiltonian Learning</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at 15% 0%, #17243a 0%, #080c13 38%, #030508 100%);
+    color: #eef2f7;
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+.container {
+    max-width: 1450px;
+    margin: auto;
+    padding: 30px 26px 70px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 26px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: .18em;
+}
+
+.eyebrow {
+    color: #75839a;
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #8994a3;
+    margin-top: 7px;
+    font-size: 14px;
+}
+
+.status-pill {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #0c121d;
+    border: 1px solid #253249;
+    border-radius: 999px;
+    padding: 10px 15px;
+    font-size: 12px;
+    color: #aab5c5;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #596678;
+}
+
+.dot.live {
+    background: #5ff0a8;
+    box-shadow: 0 0 15px #5ff0a8;
+}
+
+.hero {
+    border: 1px solid #263650;
+    border-radius: 20px;
+    padding: 30px;
+    background:
+        linear-gradient(135deg,
+            rgba(18,31,51,.94),
+            rgba(7,11,18,.97));
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: 35px;
+    letter-spacing: -.035em;
+}
+
+.hero p {
+    max-width: 900px;
+    color: #9aa7ba;
+    line-height: 1.65;
+    font-size: 14px;
+}
+
+.equation {
+    margin-top: 20px;
+    padding: 18px;
+    border: 1px solid #1d2a40;
+    background: #050910;
+    border-radius: 12px;
+    font-family: "SF Mono", monospace;
+    font-size: 17px;
+    overflow-x: auto;
+}
+
+button {
+    margin-top: 22px;
+    border: 0;
+    border-radius: 10px;
+    padding: 13px 20px;
+    background: #eef3fa;
+    color: #08101b;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: .9;
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.pipeline {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+    margin-bottom: 18px;
+}
+
+.step {
+    padding: 16px;
+    border: 1px solid #202d42;
+    background: #0b111b;
+    border-radius: 12px;
+}
+
+.step-number {
+    color: #6e9cff;
+    font-family: monospace;
+    font-size: 11px;
+}
+
+.step-title {
+    margin-top: 7px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.step-text {
+    margin-top: 5px;
+    color: #77859a;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 11px;
+    margin-top: 18px;
+}
+
+.metric {
+    background: #0c121c;
+    border: 1px solid #202d41;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.metric-label {
+    color: #718096;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+}
+
+.metric-value {
+    margin-top: 8px;
+    font-family: "SF Mono", monospace;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.progress-box {
+    margin-top: 16px;
+    border: 1px solid #202d41;
+    border-radius: 12px;
+    padding: 16px;
+    background: #090f18;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    color: #718096;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+}
+
+.progress {
+    margin-top: 13px;
+    height: 9px;
+    background: #151d2a;
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background:
+        linear-gradient(
+            90deg,
+            #58d6ff,
+            #8d83ff,
+            #ef6fd1
+        );
+    transition: width .25s;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.panel {
+    border: 1px solid #202d41;
+    background: rgba(8,13,22,.94);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.panel-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    margin-bottom: 16px;
+}
+
+canvas {
+    width: 100%;
+    height: 300px;
+    display: block;
+}
+
+.matrix {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+    max-width: 520px;
+    margin: auto;
+}
+
+.cell {
+    aspect-ratio: 1;
+    border-radius: 4px;
+    background: #111a29;
+    border: 1px solid #182438;
+}
+
+.cell:hover {
+    border-color: #ffffff;
+}
+
+.coefficients {
+    height: 390px;
+    overflow-y: auto;
+    font-family: "SF Mono", monospace;
+    font-size: 11px;
+}
+
+.coeff {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 7px 4px;
+    border-bottom: 1px solid #131d2b;
+}
+
+.coeff-name {
+    color: #78869b;
+}
+
+.coeff-value {
+    color: #e8eef8;
+}
+
+.note {
+    color: #66748a;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+.badge {
+    display: inline-block;
+    border: 1px solid #28405d;
+    background: #0d1726;
+    border-radius: 7px;
+    padding: 5px 8px;
+    color: #8da7cb;
+    font-family: monospace;
+    font-size: 10px;
+}
+
+.complete {
+    color: #65e3a0;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+@media(max-width: 900px) {
+
+    .pipeline {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .metrics {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+<header class="header">
+
+<div>
+
+<div class="eyebrow">
+Artificial Intelligence · Quantum System Identification
+</div>
+
+<div class="logo">
+Q-LEARN
+</div>
+
+<div class="subtitle">
+Learning the Hamiltonian of a real trapped-ion quantum system
+</div>
+
+</div>
+
+<div class="status-pill">
+
+<div
+    id="status-dot"
+    class="dot">
+</div>
+
+<span id="global-status">
+IDLE
+</span>
+
+</div>
+
+</header>
+
+
+<!-- =========================================================
+     HERO
+     ========================================================= -->
+
+<section class="hero">
+
+<div class="badge">
+REAL EXPERIMENTAL DATA · 10 IONS
+</div>
+
+<h1 style="margin-top:14px;">
+Experimental Hamiltonian Learning
+</h1>
+
+<p>
+
+Q-LEARN reconstructs the generator of quantum dynamics
+from randomized measurements of a real trapped-ion
+experiment. The inference system contains 100 unknown
+Hamiltonian coefficients and is repeatedly solved on
+resampled experimental equations to measure convergence
+and parameter stability.
+
+</p>
+
+<div class="equation">
+
+H =
+Σᵢ Bᵢ Zᵢ
++
+Σᵢ&lt;ⱼ Jᵢⱼˣˣ XᵢXⱼ
++
+Σᵢ&lt;ⱼ Jᵢⱼʸʸ YᵢYⱼ
+
+</div>
+
+<button
+    id="start-button"
+    onclick="startLearning()"
+>
+START INTENSIVE HAMILTONIAN LEARNING
+</button>
+
+</section>
+
+
+<!-- =========================================================
+     PIPELINE
+     ========================================================= -->
+
+<div class="pipeline">
+
+<div class="step">
+
+<div class="step-number">
+01
+</div>
+
+<div class="step-title">
+Experimental shots
+</div>
+
+<div class="step-text">
+Real 10-ion measurement outcomes from the published experiment.
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+02
+</div>
+
+<div class="step-title">
+Pauli correlators
+</div>
+
+<div class="step-text">
+Recover one-, two- and three-body observables.
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+03
+</div>
+
+<div class="step-title">
+Inverse problem
+</div>
+
+<div class="step-text">
+Construct the experimental M c = b system.
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+04
+</div>
+
+<div class="step-title">
+Bootstrap inference
+</div>
+
+<div class="step-text">
+Repeated Hamiltonian fits quantify parameter stability.
+</div>
+
+</div>
+
+
+<div class="step">
+
+<div class="step-number">
+05
+</div>
+
+<div class="step-title">
+Learned H
+</div>
+
+<div class="step-text">
+100 physical Hamiltonian coefficients emerge.
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =========================================================
+     LIVE METRICS
+     ========================================================= -->
+
+<div class="metrics">
+
+<div class="metric">
+
+<div class="metric-label">
+Bootstrap iteration
+</div>
+
+<div
+    id="iteration"
+    class="metric-value">
+0 / 3000
+</div>
+
+</div>
+
+
+<div class="metric">
+
+<div class="metric-label">
+Held-out RMSE
+</div>
+
+<div
+    id="rmse"
+    class="metric-value">
+—
+</div>
+
+</div>
+
+
+<div class="metric">
+
+<div class="metric-label">
+Parameter σ
+</div>
+
+<div
+    id="uncertainty"
+    class="metric-value">
+—
+</div>
+
+</div>
+
+
+<div class="metric">
+
+<div class="metric-label">
+Matrix condition
+</div>
+
+<div
+    id="condition"
+    class="metric-value">
+—
+</div>
+
+</div>
+
+
+<div class="metric">
+
+<div class="metric-label">
+Learning equations
+</div>
+
+<div
+    id="equations"
+    class="metric-value">
+850 × 100
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =========================================================
+     PROGRESS
+     ========================================================= -->
+
+<div class="progress-box">
+
+<div class="progress-header">
+
+<span>
+Hamiltonian inference
+</span>
+
+<span id="percent">
+0.0%
+</span>
+
+</div>
+
+<div class="progress">
+
+<div
+    id="progress-bar"
+    class="progress-bar">
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =========================================================
+     CHARTS
+     ========================================================= -->
+
+<div class="grid">
+
+
+<div class="panel">
+
+<div class="panel-title">
+INFERENCE CONVERGENCE
+</div>
+
+<canvas id="convergence"></canvas>
+
+</div>
+
+
+<div class="panel">
+
+<div class="panel-title">
+LEARNED LOCAL Z FIELDS
+</div>
+
+<canvas id="b-chart"></canvas>
+
+</div>
+
+
+</div>
+
+
+<!-- =========================================================
+     HAMILTONIAN STRUCTURE
+     ========================================================= -->
+
+<div class="grid">
+
+
+<div class="panel">
+
+<div class="panel-title">
+LEARNED EFFECTIVE XY COUPLING Jᵢⱼ
+</div>
+
+<div
+    id="matrix"
+    class="matrix">
+</div>
+
+<div class="note">
+Each cell represents the inferred interaction strength
+between two ions. The diagonal is zero because the
+interaction is between distinct ions.
+</div>
+
+</div>
+
+
+<div class="panel">
+
+<div class="panel-title">
+HAMILTONIAN COEFFICIENTS
+</div>
+
+<div
+    id="coefficients"
+    class="coefficients">
+
+Waiting for Hamiltonian inference...
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<!-- =========================================================
+     SCIENTIFIC SUMMARY
+     ========================================================= -->
+
+<section class="panel" style="margin-top:18px;">
+
+<div class="panel-title">
+CURRENT INFERENCE
+</div>
+
+<div id="summary" class="note">
+
+The Hamiltonian learner has not started.
+
+<br><br>
+
+The final model contains:
+
+&nbsp;&nbsp;10 local Bᵢ terms
+
+<br>
+
+&nbsp;&nbsp;45 Jᵢⱼˣˣ interaction terms
+
+<br>
+
+&nbsp;&nbsp;45 Jᵢⱼʸʸ interaction terms
+
+<br><br>
+
+<strong style="color:#aeb9c9;">
+Total = 100 Hamiltonian parameters
+</strong>
+
+</div>
+
+</section>
+
+
+<div class="note" style="text-align:center;margin-top:28px;">
+
+Q-LEARN · Experimental Quantum System Identification
+
+<br>
+
+Real experimental measurements · 10-ion trapped-ion system
+
+</div>
+
+
+</div>
+
+
+<script>
+
+
+let timer = null;
+
+let convergenceHistory = [];
+
+let running = false;
+
+
+/* ============================================================
+   CANVAS HELPERS
+   ============================================================ */
+
+function setupCanvas(canvas) {
+
+    const ratio =
+        window.devicePixelRatio || 1;
+
+    const rect =
+        canvas.getBoundingClientRect();
+
+    canvas.width =
+        rect.width * ratio;
+
+    canvas.height =
+        rect.height * ratio;
+
+    const ctx =
+        canvas.getContext("2d");
+
+    ctx.scale(
+        ratio,
+        ratio
+    );
+
+    return {
+        ctx,
+        width: rect.width,
+        height: rect.height
+    };
+}
+
+
+/* ============================================================
+   CONVERGENCE CHART
+   ============================================================ */
+
+function drawConvergence(history) {
+
+    const canvas =
+        document.getElementById(
+            "convergence"
+        );
+
+    const {
+        ctx,
+        width: W,
+        height: H
+    } = setupCanvas(canvas);
+
+    ctx.clearRect(
+        0,
+        0,
+        W,
+        H
+    );
+
+    if (!history.length) {
+
+        ctx.fillStyle = "#596678";
+
+        ctx.font =
+            "13px system-ui";
+
+        ctx.fillText(
+            "Waiting for bootstrap inference...",
+            20,
+            H / 2
+        );
+
+        return;
+    }
+
+    const values =
+        history
+        .map(x =>
+            Number(
+                x.validation_rmse
+            )
+        )
+        .filter(
+            Number.isFinite
+        );
+
+    if (!values.length)
+        return;
+
+    const min =
+        Math.min(...values);
+
+    const max =
+        Math.max(...values);
+
+    const span =
+        Math.max(
+            max - min,
+            1e-8
+        );
+
+    const L = 55;
+    const R = 15;
+    const T = 20;
+    const B = 35;
+
+    /* grid */
+
+    ctx.strokeStyle =
+        "#202b3b";
+
+    ctx.lineWidth = 1;
+
+    for (
+        let i = 0;
+        i < 4;
+        i++
+    ) {
+
+        const y =
+            T +
+            i *
+            (H - T - B) / 3;
+
+        ctx.beginPath();
+
+        ctx.moveTo(
+            L,
+            y
+        );
+
+        ctx.lineTo(
+            W - R,
+            y
+        );
+
+        ctx.stroke();
+    }
+
+    /* curve */
+
+    ctx.strokeStyle =
+        "#73a7ff";
+
+    ctx.lineWidth = 2;
+
+    ctx.beginPath();
+
+    values.forEach(
+        (value, i) => {
+
+            const x =
+                L +
+                i *
+                (W - L - R) /
+                Math.max(
+                    values.length - 1,
+                    1
+                );
+
+            const y =
+                T +
+                (max - value) /
+                span *
+                (H - T - B);
+
+            if (i === 0)
+                ctx.moveTo(x, y);
+            else
+                ctx.lineTo(x, y);
+        }
+    );
+
+    ctx.stroke();
+
+    /* labels */
+
+    ctx.fillStyle =
+        "#728097";
+
+    ctx.font =
+        "11px system-ui";
+
+    ctx.fillText(
+        max.toFixed(4),
+        7,
+        T + 4
+    );
+
+    ctx.fillText(
+        min.toFixed(4),
+        7,
+        H - B
+    );
+
+    ctx.fillText(
+        "bootstrap iteration",
+        W - 125,
+        H - 10
+    );
+}
+
+
+/* ============================================================
+   B FIELD CHART
+   ============================================================ */
+
+function drawB(coefficients) {
+
+    const canvas =
+        document.getElementById(
+            "b-chart"
+        );
+
+    const {
+        ctx,
+        width: W,
+        height: H
+    } = setupCanvas(canvas);
+
+    ctx.clearRect(
+        0,
+        0,
+        W,
+        H
+    );
+
+    if (
+        !coefficients ||
+        coefficients.length < 10
+    )
+        return;
+
+    const B =
+        coefficients.slice(
+            0,
+            10
+        );
+
+    const max =
+        Math.max(
+            ...B.map(
+                x => Math.abs(x)
+            ),
+            1
+        );
+
+    const L = 35;
+    const R = 15;
+    const T = 20;
+    const bottom = 35;
+
+    const zero =
+        T +
+        (H - T - bottom) / 2;
+
+    ctx.strokeStyle =
+        "#334157";
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        L,
+        zero
+    );
+
+    ctx.lineTo(
+        W - R,
+        zero
+    );
+
+    ctx.stroke();
+
+    const width =
+        (W - L - R) / 10;
+
+    B.forEach(
+        (value, i) => {
+
+            const magnitude =
+                Math.abs(value) /
+                max *
+                (H - T - bottom) /
+                2;
+
+            const x =
+                L +
+                i * width +
+                width * .18;
+
+            const y =
+                value >= 0
+                ? zero - magnitude
+                : zero;
+
+            ctx.fillStyle =
+                value >= 0
+                ? "#70a5ff"
+                : "#e681a9";
+
+            ctx.fillRect(
+                x,
+                y,
+                width * .64,
+                magnitude
+            );
+
+            ctx.fillStyle =
+                "#6e7d93";
+
+            ctx.font =
+                "10px system-ui";
+
+            ctx.fillText(
+                i + 1,
+                x + width * .28,
+                H - 12
+            );
+        }
+    );
+
+}
+
+
+/* ============================================================
+   J MATRIX
+   ============================================================ */
+
+function pairIndex(i, j) {
+
+    if (i > j) {
+
+        const tmp = i;
+
+        i = j;
+        j = tmp;
+    }
+
+    return (
+        i * 10
+        -
+        i * (i + 1) / 2
+        +
+        j - i - 1
+    );
+}
+
+
+function drawMatrix(coefficients) {
+
+    const box =
+        document.getElementById(
+            "matrix"
+        );
+
+    box.innerHTML = "";
+
+    if (
+        !coefficients ||
+        coefficients.length < 100
+    )
+        return;
+
+    const Jxx =
+        coefficients.slice(
+            10,
+            55
+        );
+
+    const Jyy =
+        coefficients.slice(
+            55,
+            100
+        );
+
+    let values = [];
+
+    for (
+        let i = 0;
+        i < 10;
+        i++
+    ) {
+
+        for (
+            let j = 0;
+            j < 10;
+            j++
+        ) {
+
+            if (i === j) {
+
+                values.push(0);
+
+            } else {
+
+                const k =
+                    pairIndex(i, j);
+
+                values.push(
+                    (
+                        Jxx[k]
+                        +
+                        Jyy[k]
+                    ) / 2
+                );
+            }
+        }
+    }
+
+    const max =
+        Math.max(
+            ...values.map(
+                x => Math.abs(x)
+            ),
+            1
+        );
+
+    values.forEach(
+        (value, index) => {
+
+            const cell =
+                document.createElement(
+                    "div"
+                );
+
+            cell.className =
+                "cell";
+
+            const strength =
+                Math.abs(value) /
+                max;
+
+            cell.style.background =
+                `rgba(
+                    75,
+                    145,
+                    255,
+                    ${0.08 + strength * 0.9}
+                )`;
+
+            cell.title =
+                `J[${Math.floor(index / 10) + 1},${
+                    index % 10 + 1
+                }] = ${value.toFixed(2)} rad/s`;
+
+            box.appendChild(
+                cell
+            );
+        }
+    );
+}
+
+
+/* ============================================================
+   COEFFICIENT LIST
+   ============================================================ */
+
+function showCoefficients(
+    labels,
+    coefficients,
+    std
+) {
+
+    const box =
+        document.getElementById(
+            "coefficients"
+        );
+
+    box.innerHTML = "";
+
+    if (!coefficients)
+        return;
+
+    coefficients.forEach(
+        (value, i) => {
+
+            const row =
+                document.createElement(
+                    "div"
+                );
+
+            row.className =
+                "coeff";
+
+            const uncertainty =
+                std &&
+                Number.isFinite(
+                    std[i]
+                )
+                ? std[i]
+                : 0;
+
+            row.innerHTML = `
+
+                <span class="coeff-name">
+                    ${labels[i]}
+                </span>
+
+                <span class="coeff-value">
+                    ${value.toFixed(2)}
+                    ±
+                    ${uncertainty.toFixed(2)}
+                    rad/s
+                </span>
+
+            `;
+
+            box.appendChild(
+                row
+            );
+        }
+    );
+}
+
+
+/* ============================================================
+   UPDATE UI
+   ============================================================ */
+
+function updateUI(data) {
+
+    const status =
+        data.status || "idle";
+
+    const iteration =
+        Number(
+            data.iteration || 0
+        );
+
+    const total =
+        Number(
+            data.total || 3000
+        );
+
+    const pct =
+        Math.min(
+            100,
+            iteration /
+            total *
+            100
+        );
+
+    document
+        .getElementById(
+            "iteration"
+        )
+        .textContent =
+        `${iteration.toLocaleString()} / ${total.toLocaleString()}`;
+
+    document
+        .getElementById(
+            "percent"
+        )
+        .textContent =
+        `${pct.toFixed(1)}%`;
+
+    document
+        .getElementById(
+            "progress-bar"
+        )
+        .style.width =
+        `${pct}%`;
+
+
+    if (
+        data.validation_rmse !== null &&
+        data.validation_rmse !== undefined
+    ) {
+
+        document
+            .getElementById(
+                "rmse"
+            )
+            .textContent =
+            Number(
+                data.validation_rmse
+            ).toFixed(5);
+    }
+
+
+    if (
+        data.parameter_std !== null &&
+        data.parameter_std !== undefined
+    ) {
+
+        document
+            .getElementById(
+                "uncertainty"
+            )
+            .textContent =
+            Number(
+                data.parameter_std
+            ).toFixed(3);
+    }
+
+
+    if (
+        data.condition_number !== null &&
+        data.condition_number !== undefined
+    ) {
+
+        document
+            .getElementById(
+                "condition"
+            )
+            .textContent =
+            Number(
+                data.condition_number
+            ).toExponential(2);
+    }
+
+
+    if (data.equations) {
+
+        document
+            .getElementById(
+                "equations"
+            )
+            .textContent =
+            `${data.equations} × ${data.parameters}`;
+
+    }
+
+
+    if (data.history) {
+
+        convergenceHistory =
+            data.history;
+
+        drawConvergence(
+            convergenceHistory
+        );
+    }
+
+
+    if (data.coefficients) {
+
+        drawB(
+            data.coefficients
+        );
+
+        drawMatrix(
+            data.coefficients
+        );
+
+        showCoefficients(
+            data.labels,
+            data.coefficients,
+            data.std_coefficients
+        );
+
+        document
+            .getElementById(
+                "summary"
+            )
+            .innerHTML = `
+
+            <strong style="color:#dce6f5;">
+                Hamiltonian currently being inferred
+            </strong>
+
+            <br><br>
+
+            The 100 coefficients are being estimated
+            repeatedly from resampled experimental equations.
+
+            <br><br>
+
+            The interface is showing the evolving
+            ${data.coefficients.length}-parameter Hamiltonian,
+            not a simulated or placeholder Hamiltonian.
+
+            `;
+    }
+
+
+    /* STATUS */
+
+    const statusText =
+        document.getElementById(
+            "global-status"
+        );
+
+    const dot =
+        document.getElementById(
+            "status-dot"
+        );
+
+    if (
+        status === "running" ||
+        status === "starting"
+    ) {
+
+        statusText.textContent =
+            "LEARNING";
+
+        dot.classList.add(
+            "live"
+        );
+
+        document
+            .getElementById(
+                "start-button"
+            )
+            .disabled = true;
+
+    }
+
+    else if (
+        status === "complete"
+    ) {
+
+        statusText.textContent =
+            "COMPLETE";
+
+        dot.classList.add(
+            "live"
+        );
+
+        document
+            .getElementById(
+                "start-button"
+            )
+            .disabled = false;
+
+        document
+            .getElementById(
+                "start-button"
+            )
+            .textContent =
+            "RUN AGAIN";
+
+        if (timer) {
+
+            clearInterval(
+                timer
+            );
+
+            timer = null;
+        }
+
+    }
+
+    else {
+
+        statusText.textContent =
+            "IDLE";
+
+        dot.classList.remove(
+            "live"
+        );
+    }
+
+}
+
+
+/* ============================================================
+   POLL SERVER
+   ============================================================ */
+
+async function poll() {
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/hl/status",
+                {
+                    cache: "no-store"
+                }
+            );
+
+        if (!response.ok)
+            throw new Error(
+                "Server unavailable"
+            );
+
+        const data =
+            await response.json();
+
+        updateUI(
+            data
+        );
+
+    }
+
+    catch (error) {
+
+        document
+            .getElementById(
+                "global-status"
+            )
+            .textContent =
+            "SERVER OFFLINE";
+
+    }
+
+}
+
+
+/* ============================================================
+   START
+   ============================================================ */
+
+async function startLearning() {
+
+    if (running)
+        return;
+
+    running = true;
+
+    const button =
+        document.getElementById(
+            "start-button"
+        );
+
+    button.disabled = true;
+
+    button.textContent =
+        "INITIALIZING INFERENCE…";
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/hl/start",
+                {
+                    method: "POST"
+                }
+            );
+
+        if (!response.ok)
+            throw new Error(
+                "Failed to start"
+            );
+
+        await poll();
+
+        if (!timer) {
+
+            timer =
+                setInterval(
+                    poll,
+                    500
+                );
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(
+            error
+        );
+
+        button.disabled =
+            false;
+
+        button.textContent =
+            "START INTENSIVE HAMILTONIAN LEARNING";
+
+        document
+            .getElementById(
+                "global-status"
+            )
+            .textContent =
+            "START FAILED";
+
+    }
+
+    finally {
+
+        running = false;
+    }
+
+}
+
+
+/* ============================================================
+   INITIALIZE
+   ============================================================ */
+
+window.addEventListener(
+    "resize",
+    () => {
+
+        drawConvergence(
+            convergenceHistory
+        );
+
+    }
+);
+
+
+poll();
+
+timer =
+    setInterval(
+        poll,
+        500
+    );
+
+</script>
+
+</body>
+</html>

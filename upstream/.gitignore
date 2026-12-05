@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Python cache
+.pytest_cache/
+
+# Logs
+*.log
+
+# Secrets
+.env
+.env.*
+
+# Large/generated temporary files
+*.tmp

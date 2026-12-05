@@ -1,0 +1,124 @@
+{
+  "created_utc": "2026-12-03T08:36:35.587879+00:00",
+  "config": {
+    "prep": "neel",
+    "duration_ms": 4,
+    "shots": 1000,
+    "verify_shots": 2000,
+    "seed": 42,
+    "design": "uniform",
+    "grape": true
+  },
+  "phase2_max_difference": 0.0,
+  "input_sha256": {
+    "hamiltonian_10.npz": "468e2082cd852b6527548675ed515ba86595668cf60ac9421514a5542fbfad20",
+    "state1_2.zip": "8060f1abb5566f5bd7a560610a7481421baa91d9ff0c4ff649778996c1c8b66e"
+  },
+  "initial_state_norm": 1.0,
+  "matrix_shape": [
+    1024,
+    1024
+  ],
+  "terms": 100,
+  "units": "rad/s",
+  "stats": {
+    "original": {
+      "max_norm_error": 4.6629367034256575e-15,
+      "shot_z_rmse": 0.0299426575311138,
+      "z_target_rmse": 0.06617187392201232,
+      "zz_target_rmse": 0.04220005941587092,
+      "endpoint_overlap": 0.56197696,
+      "endpoint_tv": 0.3341141961068532
+    },
+    "optimised": {
+      "max_norm_error": 5.329070518200751e-15,
+      "shot_z_rmse": 0.02954901263429722,
+      "z_target_rmse": 0.04984822974228039,
+      "zz_target_rmse": 0.03464404618657297,
+      "endpoint_overlap": 0.65903909,
+      "endpoint_tv": 0.29117516424358497
+    },
+    "target": {
+      "max_norm_error": 1.7763568394002505e-15,
+      "shot_z_rmse": 0.027398000549851104
+    }
+  },
+  "weights": "one third per family",
+  "verification_loss": {
+    "original": 2064.2513601090436,
+    "optimised": 481.0753648191875
+  },
+  "optimisation": {
+    "initial": 1890.668981057509,
+    "final": 457.7460947432238,
+    "reduction_pct": 75.78919951988674,
+    "history": [
+      1890.668981057509,
+      1610.9463675953084,
+      1124.510297894977,
+      625.0107017313965,
+      477.81304653290164,
+      471.23424808547924,
+      467.52307001063167,
+      466.5172467983052,
+      461.03101021725354,
+      458.4697563375439,
+      457.78439570019214,
+      457.7473948876571,
+      457.7463408436429,
+      457.7463170289453,
+      457.74618762904777,
+      457.74613146006465,
+      457.7461001396762,
+      457.7460949174624,
+      457.7460947449625,
+      457.74609474325257,
+      457.7460947432242,
+      457.7460947432238
+    ],
+    "controls": [
+      -3.451417107204945,
+      -37.56478750642648,
+      160.0,
+      0.004196084429595339,
+      -0.0772596679107257,
+      0.02794182875749773,
+      0.03588348255249646
+    ],
+    "names": [
+      "Uniform Z shift",
+      "Z gradient",
+      "Z curvature",
+      "XX gain",
+      "YY gain",
+      "XX nearest gain",
+      "YY nearest gain"
+    ],
+    "units": [
+      "rad/s",
+      "rad/s",
+      "rad/s",
+      "fraction",
+      "fraction",
+      "fraction",
+      "fraction"
+    ],
+    "bounds": [
+      180.0,
+      160.0,
+      160.0,
+      0.55,
+      0.55,
+      0.3,
+      0.3
+    ],
+    "converged": true,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "iterations": 21
+  },
+  "drift_rmse": [
+    44.16260705627347,
+    5.521209812346875
+  ],
+  "pulse_endpoint": 0.6840947983534882
+}

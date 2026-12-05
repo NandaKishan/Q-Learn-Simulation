@@ -1,0 +1,23 @@
+<!-- Add this block inside the existing dashboard. It polls the live training JSON. -->
+<section id="hamiltonian-stage" style="margin-top:24px;padding:20px;border:1px solid #2b3440;border-radius:14px;background:#11161d;color:#eef2f7;font-family:system-ui,sans-serif">
+  <div style="display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap">
+    <div><h2 style="margin:0">Q-LEARN · Hamiltonian Learning Stage</h2><div id="hl-status" style="opacity:.7;margin-top:4px">Ready</div></div>
+    <button id="hl-start" style="padding:10px 16px;border:0;border-radius:9px;cursor:pointer">START 500 EPOCH RUN</button>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:10px;margin-top:16px">
+    <div><small>Epoch</small><div id="hl-epoch">0 / 500</div></div>
+    <div><small>Train loss</small><div id="hl-loss">—</div></div>
+    <div><small>Held-out RMSE</small><div id="hl-rmse">—</div></div>
+    <div><small>Device</small><div id="hl-device">—</div></div>
+  </div>
+  <div style="margin-top:18px"><canvas id="hl-chart" width="900" height="260" style="width:100%;height:260px;background:#0b0f14;border-radius:10px"></canvas></div>
+  <div id="hl-note" style="margin-top:12px;font-size:13px;opacity:.72">Real 51-ion experimental shots · split by randomized setting · no synthetic labels.</div>
+</section>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id), btn=$('hl-start'), chart=$('hl-chart'), ctx=chart.getContext('2d'); let timer=null;
+ function draw(h){ctx.clearRect(0,0,chart.width,chart.height);const hist=h.history||[];if(!hist.length)return;const vals=hist.map(x=>x.test_rmse).filter(Number.isFinite);if(!vals.length)return;const max=Math.max(...vals),min=Math.min(...vals),span=Math.max(1e-9,max-min);ctx.beginPath();vals.forEach((v,i)=>{const x=35+i*(chart.width-55)/Math.max(1,vals.length-1),y=20+(max-v)/span*(chart.height-45);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle='#78a9ff';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#9aa7b5';ctx.font='12px system-ui';ctx.fillText('held-out RMSE',8,14);ctx.fillText(max.toFixed(4),8,32);ctx.fillText(min.toFixed(4),8,chart.height-8)}
+ async function poll(){try{const h=await (await fetch('/api/hamiltonian/metrics')).json(),last=(h.history||[]).at(-1)||{};$('hl-status').textContent=h.status==='running'?'TRAINING ON REAL EXPERIMENTAL DATA':h.status||'idle';$('hl-epoch').textContent=`${last.epoch||0} / ${last.epochs||500}`;$('hl-loss').textContent=Number.isFinite(last.train_loss)?last.train_loss.toFixed(6):'—';$('hl-rmse').textContent=Number.isFinite(last.test_rmse)?last.test_rmse.toFixed(6):'—';$('hl-device').textContent=h.device||'—';draw(h);if(h.status==='complete'&&timer){clearInterval(timer);timer=null}}catch(e){$('hl-status').textContent='Dashboard connection error'}}
+ btn.addEventListener('click',async()=>{btn.disabled=true;await fetch('/api/hamiltonian/start?epochs=500&batch=256',{method:'POST'});await poll();timer=timer||setInterval(poll,700)});poll();
+})();
+</script>

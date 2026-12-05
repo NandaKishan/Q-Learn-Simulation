@@ -1,0 +1,24 @@
+{
+  "source": "Zenodo 10.5281/zenodo.17750419",
+  "dataset": "DataHLBicL51Ions",
+  "physical_system": "51 trapped 40Ca+ ions",
+  "n_measurement_outcomes": 455000,
+  "n_times": 11,
+  "times_us": [
+    0,
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000
+  ],
+  "n_cells": 18,
+  "n_settings": 200,
+  "shots_per_setting": 50,
+  "encoding": "each outcome is a 51-bit computational measurement encoded as an integer; first column in each MAT cell is the setting id."
+}
